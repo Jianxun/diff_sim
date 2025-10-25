@@ -3,24 +3,25 @@
 ## Current Sprint — Phase 1: DC Differentiable Kernel
 
 - [ ] P1-T1: Project scaffold (package, tests, lint, JAX float64 config)
-  - [ ] Create minimal package structure: `diff_sim/`, `tests/`
-  - [ ] Add `requirements.txt` (jax, jaxlib, numpy, pytest)
-  - [ ] Enable float64: `jax.config.update('jax_enable_x64', True)`
-  - [ ] Add smoke test: import package and verify float64 enabled
-  - [ ] Add minimal lint/format config (ruff/black) — optional
-  - [ ] Add README quickstart for setup and running tests
-  
-  Progress:
   - [x] Create minimal package structure: `diff_sim/`, `tests/`
   - [x] Add `requirements.txt` (jax, jaxlib, numpy, pytest)
   - [x] Enable float64: `jax.config.update('jax_enable_x64', True)`
   - [x] Add smoke test: import package and verify float64 enabled
+  - [ ] Add minimal lint/format config (ruff/black) — optional
   - [x] Add README quickstart for setup and running tests
-- [ ] P1-T2: Stamping primitives for R, Vsrc, Diode + unit tests
+- [x] P1-T2: Stamping primitives for R, Vsrc, Diode + unit tests
+  - [x] Define node indexing (0=GND, unknowns are 1..N-1)
+  - [x] Implement resistor nodal stamp into dense matrix (COO scatter)
+  - [x] Implement diode current injection and small-signal conductance stamp
+  - [x] Implement voltage source B/C incidence matrices
+  - [x] Add safe numerics helpers: `safe_exp`, `safe_expm1`
+  - [x] Unit tests: single R, R divider, diode pair signs, Vsrc incidence
 - [ ] P1-T3: MNA assembly with fixed-shape indexing (B, C, COO stamps)
 - [ ] P1-T4: Newton solver with damping/line search (fixed max iters)
 - [ ] P1-T5: `custom_vjp` implicit differentiation for DC solve
-- [ ] P1-T6: Small-signal linearization API (expose J = dF/dx at DC)
+- [x] P1-T6: Small-signal linearization API (expose J = dF/dx at DC)
+  - [x] Provide autodiff Jacobian API
+  - [x] Provide explicit block-assembly API
 - [ ] P1-T7: Validation: residual norms, grad vs finite diff (<=1e-4 rel err)
 - [ ] P1-T8: Worked examples (R divider, diode clamp) + doc updates
 

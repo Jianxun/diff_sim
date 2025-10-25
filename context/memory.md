@@ -7,7 +7,10 @@ Differentiable circuit simulator in JAX using Modified Nodal Analysis (MNA). Pha
 - Development plan documented in `differentiable_simulator_plan.md`.
 - Algorithm docs folder created at `doc/algorithm/`.
 - `doc/algorithm/MNA.md` and `doc/algorithm/stamping.md` to capture mathematical formulation and stamping details (to be authored now).
-- No implementation yet; discussing algorithms before coding.
+- P1-T1 scaffold completed: package, requirements, float64-on-import, smoke test, README.
+- P1-T2 implemented: additive stamping for R/diode, B/C incidence; safe numerics utilities.
+- P1-T6 implemented: dual Jacobian APIs (explicit block assembly and autodiff) with cross-check tests.
+- Test suite passing (8/8).
 
 ## Key Decisions
 - Use JAX with float64 enabled; prefer shape-stable, JIT-friendly code.
@@ -20,6 +23,7 @@ Differentiable circuit simulator in JAX using Modified Nodal Analysis (MNA). Pha
 - Initial guess policy: start from zeros for `v` and `i_V`; enable optional homotopy if convergence is fragile.
 - Phase 1 default linear solve: dense (assume small/medium circuits); revisit sparse paths after profiling.
  - No CI initially (prototype/study phase); local development until Phase 1 stabilizes.
+ - Provide dual Jacobian methods: (1) explicit assembly from stamps; (2) autodiff of residual. Keep both APIs to cross-check and to support future differentiable device models (e.g., NN MOSFETs).
 
 ## Open Questions
 - Whether to depend on `jaxopt` for solver utilities or implement Newton entirely in pure JAX.
